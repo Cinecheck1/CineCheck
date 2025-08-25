@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cine Check - Clientes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            background: linear-gradient(-45deg, #1a0000, #330000, #660000, #400000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 3em;
+            text-align: center;
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        .fileiras-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .fileira {
+            background: rgba(0, 0, 0, 0.65);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255,0,0,0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fileira:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255,0,0,0.4);
+        }
+
+        .fileira h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #ff4d4d;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-shadow: 0 0 6px #660000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: linear-gradient(90deg, #b30000, #ff4d4d);
+            color: white;
+            font-size: 1em;
+        }
+
+        td {
+            background-color: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,0,0,0.2);
+        }
+
+        input {
+            padding: 6px;
+            width: 80px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #ff4d4d;
+            outline: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-weight: 500;
+        }
+
+        input:focus {
+            border-color: #ff8080;
+            box-shadow: 0 0 10px #ff4d4d;
+        }
+
+        button {
+            padding: 6px 12px;
+            background: linear-gradient(90deg, #cc0000, #ff4d4d);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #ff1a1a, #ff6666);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ff4d4d;
+        }
+
+        .resultado {
+            font-weight: bold;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .correta { color: #00ff88; text-shadow: 0 0 10px #00ff88; }
+        .incorreta { color: #ff3333; text-shadow: 0 0 10px #ff3333; }
+    </style>
+</head>
+<body>
+    <h1>Cine Check - Clientes</h1>
+
+    <div class="fileiras-container">
+        <div class="fileira"><h2>Fileira A</h2><table id="tableA"><tr><th>Assento</th><th>Senha</th><th>Confirmar</th><th>Status</th></tr></table></div>
+        <div class="fileira"><h2>Fileira B</h2><table id="tableB"><tr><th>Assento</th><th>Senha</th><th>Confirmar</th><th>Status</th></tr></table></div>
+        <div class="fileira"><h2>Fileira C</h2><table id="tableC"><tr><th>Assento</th><th>Senha</th><th>Confirmar</th><th>Status</th></tr></table></div>
+        <div class="fileira"><h2>Fileira D</h2><table id="tableD"><tr><th>Assento</th><th>Senha</th><th>Confirmar</th><th>Status</th></tr></table></div>
+        <div class="fileira"><h2>Fileira E</h2><table id="tableE"><tr><th>Assento</th><th>Senha</th><th>Confirmar</th><th>Status</th></tr></table></div>
+        <div class="fileira"><h2>Fileira F</h2><table id="tableF"><tr><th>Assento</th><th>Senha</th><th>Confirmar</th><th>Status</th></tr></table></div>
+    </div>
+
+    <script>
+        const senhas = {
+            'A1':'A1972','A2':'A4821','A3':'A3950','A4':'A8643','A5':'A1029','A6':'A5738','A7':'A6401','A8':'A9184','A9':'A2573','A10':'A7310',
+            'B1':'B5823','B2':'B9137','B3':'B4062','B4':'B1785','B5':'B3649','B6':'B8204','B7':'B6951','B8':'B2478','B9':'B5306','B10':'B8912',
+            'C1':'C4309','C2':'C1572','C3':'C8620','C4':'C3947','C5':'C7105','C6':'C6284','C7':'C9513','C8':'C2036','C9':'C8471','C10':'C5169',
+            'D1':'D6092','D2':'D8347','D3':'D1758','D4':'D4926','D5':'D3810','D6':'D7643','D7':'D9201','D8':'D5386','D9':'D4179','D10':'D2865',
+            'E1':'E3718','E2':'E5942','E3':'E8601','E4':'E2475','E5':'E6139','E6':'E9058','E7':'E4280','E8':'E1376','E9':'E7924','E10':'E6503',
+            'F1':'F2849','F2':'F7301','F3':'F5196','F4':'F8642','F5':'F9037','F6':'F1428','F7':'F6750','F8':'F3915','F9':'F0587','F10':'F8264'
+        };
+
+        function criarTabela(fileira, tableId) {
+            const table = document.getElementById(tableId);
+            for (let i = 1; i <= 10; i++) {
+                const assento = fileira + i;
+                const row = table.insertRow();
+                
+                const cellAssento = row.insertCell(0);
+                cellAssento.textContent = assento;
+                
+                const cellInput = row.insertCell(1);
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'input_' + assento;
+                cellInput.appendChild(input);
+                
+                const cellButton = row.insertCell(2);
+                const button = document.createElement('button');
+                button.textContent = 'Confirmar';
+                button.onclick = function() { verificarSenha(assento); };
+                cellButton.appendChild(button);
+                
+                const cellStatus = row.insertCell(3);
+                cellStatus.id = 'status_' + assento;
+            }
+        }
+
+        function verificarSenha(assento) {
+            const input = document.getElementById('input_' + assento).value.toUpperCase();
+            const status = document.getElementById('status_' + assento);
+            if (senhas[assento] === input) {
+                status.textContent = '✅ Correto';
+                status.className = 'resultado correta';
+            } else {
+                status.textContent = '❌ Incorreto';
+                status.className = 'resultado incorreta';
+            }
+        }
+
+        ['A','B','C','D','E','F'].forEach(fileira => criarTabela(fileira, 'table' + fileira));
+    </script>
+</body>
+</html>
